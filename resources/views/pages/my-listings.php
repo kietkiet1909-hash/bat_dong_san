@@ -1,0 +1,10 @@
+<?php
+$properties = isset($properties) && is_array($properties) ? $properties : [];
+$page = max(1, (int) ($page ?? 1));
+$pageCount = max(1, (int) ($pageCount ?? 1));
+?>
+<section class="page-hero page-hero-compact"><div class="container"><p class="eyebrow"><?= e(__('account.dashboard')) ?></p><h1><?= e(__('property.my_listings')) ?></h1><a class="button button-light" href="<?= e(page_url('create-listing')) ?>">+ <?= e(__('property.create')) ?></a></div></section>
+<section class="section"><div class="container"><div class="table-wrap"><table><thead><tr><th><?= e(__('property.title')) ?></th><th><?= e(__('common.status')) ?></th><th><?= e(__('common.price')) ?></th><th><?= e(__('common.actions')) ?></th></tr></thead><tbody>
+<?php foreach ($properties as $property): ?><tr><td><a href="<?= e(page_url('property',['id'=>$property['id']])) ?>"><?= e($property['title']) ?></a></td><td><?= e(__('property.status_' . $property['status'])) ?></td><td><?= e(format_price($property['price'] === null ? null : (int) $property['price'])) ?></td><td class="table-actions"><a href="<?= e(page_url('edit-listing',['id'=>$property['id']])) ?>"><?= e(__('common.edit')) ?></a><form method="post" action="<?= e(page_url('delete-listing')) ?>" data-confirm-delete><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $property['id'] ?>"><button class="link-danger" type="submit"><?= e(__('common.delete')) ?></button></form></td></tr><?php endforeach; ?>
+</tbody></table><?php if (!$properties): ?><div class="empty-state"><h2><?= e(__('common.empty')) ?></h2><a class="button button-dark" href="<?= e(page_url('create-listing')) ?>"><?= e(__('property.create')) ?></a></div><?php endif; ?></div></div></section>
+<?php if ($pageCount > 1): ?><nav class="pagination container" aria-label="<?= e(__('common.pagination')) ?>"><?php if ($page > 1): ?><a href="<?= e(page_url('my-listings',['p'=>$page-1])) ?>"><?= e(__('common.previous')) ?></a><?php endif; ?><span><?= $page ?> / <?= $pageCount ?></span><?php if ($page < $pageCount): ?><a href="<?= e(page_url('my-listings',['p'=>$page+1])) ?>"><?= e(__('common.next')) ?></a><?php endif; ?></nav><?php endif; ?>

@@ -1,0 +1,1 @@
+<section class="error-section"><div class="container error-card"><span class="error-code">405</span><p class="eyebrow"><?= e(__('error.404_title')) ?></p><h1><?= e(__('error.404_title')) ?></h1><p><?= e(__('error.404_text')) ?></p><a class="button button-dark" href="<?= e(page_url('home')) ?>"><?= e(__('nav.home')) ?> ↗</a></div></section>

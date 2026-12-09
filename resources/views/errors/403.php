@@ -1,0 +1,1 @@
+<section class="error-section"><div class="container error-card"><span class="error-code">403</span><p class="eyebrow"><?= e(__('error.403_title')) ?></p><h1><?= e(__('admin.forbidden')) ?></h1><p><?= e(__('error.403_text')) ?></p><a class="button button-dark" href="<?= e(page_url('home')) ?>"><?= e(__('nav.home')) ?> ↗</a></div></section>

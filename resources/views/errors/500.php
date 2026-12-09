@@ -1,0 +1,1 @@
+<section class="error-section"><div class="container error-card"><span class="error-code">500</span><p class="eyebrow">500</p><h1><?= e(__('error.server_title')) ?></h1><p><?= e(__('js.error')) ?></p><a class="button button-dark" href="<?= e(page_url('home')) ?>"><?= e(__('nav.home')) ?> ↗</a></div></section>

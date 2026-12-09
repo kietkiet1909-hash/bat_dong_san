@@ -1,0 +1,4 @@
+<section class="auth-section auth-section-simple"><div class="auth-card"><a class="back-link" href="<?= e(page_url('login')) ?>">← <?= e(__('common.back')) ?></a><p class="eyebrow"><?= e(APP_NAME) ?></p><h1><?= e(__('auth.forgot_title')) ?></h1><p class="muted-copy"><?= e(__('auth.reset_sent')) ?></p>
+    <form method="post" class="stack-form"><?= csrf_field() ?><label><?= e(__('auth.email')) ?><input type="email" name="email" autocomplete="email" maxlength="190" required></label><button class="button button-dark button-full" type="submit"><?= e(__('auth.send_reset')) ?></button></form>
+    <?php if (APP_ENV === 'development' && !empty($devLink)): ?><div class="dev-reset-link"><strong>Development reset link</strong><a href="<?= e($devLink) ?>"><?= e($devLink) ?></a></div><?php endif; ?>
+</div></section>

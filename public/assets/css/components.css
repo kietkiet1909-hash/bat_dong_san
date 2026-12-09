@@ -1,0 +1,19 @@
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1.15rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 750; line-height: 1.1; transition: color var(--transition), background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition); }
+.button:hover { transform: translateY(-1px); }
+.button:active { transform: translateY(0); }
+.button:disabled, .button[disabled] { cursor: not-allowed; opacity: .55; }
+.button-dark { color: white; background: var(--green); }
+.button-dark:hover { background: var(--green-deep); box-shadow: 0 7px 18px rgb(16 57 47 / 18%); }
+.button-light { color: var(--green-deep); background: var(--lime); }
+.button-light:hover { background: #dbe993; }
+.button-outline { border-color: var(--line); color: var(--ink); background: transparent; }
+.button-outline:hover { border-color: var(--green); color: var(--green); background: var(--green-pale); }
+.button-outline-light { border-color: rgb(255 255 255 / 45%); color: white; background: transparent; }
+.button-outline-light:hover { color: var(--green); background: white; }
+.button-small { min-height: 38px; padding: .55rem .8rem; font-size: var(--text-xs); }
+.button-full { width: 100%; }
+.admin-shortcuts, .dashboard-links { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; }
+.hero-inline-link { color: white; font-size: var(--text-sm); }
+.admin-search { display: flex; max-width: 520px; gap: .6rem; margin-bottom: 1rem; }
+.admin-search input { flex: 1; }
+.status-pill { white-space: nowrap; }
